@@ -14,8 +14,10 @@ name: Release
 #      package.json and README, and add the CHANGELOG section, in a PR.
 #      scripts/check-version.py (CI) fails if any copy disagrees.
 #   2. Merge the PR into main (Cloudflare Pages deploys it).
-#   3. Sign and push the tag on the merge commit:
-#        git tag -s vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
+#   3. Sign and push the tag on the merge commit, with the PGP key
+#      4CC61D0BC2EBC674:
+#        git -c gpg.format=openpgp tag -s -u 4CC61D0BC2EBC674 \
+#          vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
 #        git push origin vX.Y.Z
 #
 # Triggers
