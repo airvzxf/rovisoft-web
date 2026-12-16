@@ -8,6 +8,12 @@ The `## [X.Y.Z]` section of a version is the body of its GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Privacy policy page at `/privacy`, in Spanish and English: what the site
+  stores in the browser, and how the owner's personal OAuth app uses Gmail
+  (required by Google to publish the app).
+
 ## [1.14.3] - 2026-11-24
 
 ### Changed
