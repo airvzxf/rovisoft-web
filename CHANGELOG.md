@@ -14,6 +14,13 @@ The `## [X.Y.Z]` section of a version is the body of its GitHub Release.
   stores in the browser, and how the owner's personal OAuth app uses Gmail
   (required by Google to publish the app).
 
+### Changed
+
+- Release tags are signed with the maintainer's RSA PGP key
+  `82DE44111B30F91F55BCEB1F414687A3CD7E65B9`. `.github/trusted-signers.asc`
+  holds only that key: the Ed25519 key it held before is retired, and no
+  tag was signed with it.
+
 ## [1.14.3] - 2026-11-24
 
 ### Changed

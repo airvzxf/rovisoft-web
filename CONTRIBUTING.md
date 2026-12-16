@@ -148,11 +148,11 @@ The site is deployed by Cloudflare Pages on every push to `main`. A release reco
 
 1. In the release pull request, set the new version in `VERSION`, the `VERSION` constant of `src/main.js`, the three `?v=` in `src/index.html` (`main.js`, `storage.js` and `og:image`), `package.json` and the README, and move the `## [Unreleased]` notes to a `## [X.Y.Z] - YYYY-MM-DD` section of `CHANGELOG.md`. `npm run check` fails if any of them disagrees.
 2. Merge it into `main`.
-3. Sign the tag on the merge commit with the maintainer's PGP key (long ID `4CC61D0BC2EBC674`) and push it:
+3. Sign the tag on the merge commit with the maintainer's PGP key (fingerprint `82DE44111B30F91F55BCEB1F414687A3CD7E65B9`) and push it:
 
    ```sh
    git fetch origin main
-   git -c gpg.format=openpgp tag -s -u 4CC61D0BC2EBC674 vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
+   git -c gpg.format=openpgp tag -s -u 82DE44111B30F91F55BCEB1F414687A3CD7E65B9 vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
    git push origin vX.Y.Z
    ```
 
