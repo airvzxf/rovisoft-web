@@ -48,6 +48,28 @@ test("unknown paths get the 404 page", async ({ page }) => {
   expect(consoleErrors.length).toBeLessThanOrEqual(1);
 });
 
+test("privacy policy page", async ({ page }) => {
+  const consoleErrors = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+
+  const res = await page.goto("/privacy");
+  expect(res.status()).toBe(200);
+  await expect(page.locator('section[lang="es"] h1')).toContainText(
+    "Política de privacidad",
+  );
+  await expect(page.locator('section[lang="en"] h1')).toContainText(
+    "Privacy policy",
+  );
+  await expect(
+    page.locator(
+      'a[href="https://developers.google.com/terms/api-services-user-data-policy"]',
+    ),
+  ).toHaveCount(2);
+  expect(consoleErrors).toEqual([]);
+});
+
 test("deployment files are not published", async ({ request }) => {
   for (const path of ["/wrangler.jsonc", "/_headers", "/package.json"]) {
     const res = await request.get(path);
@@ -64,6 +86,9 @@ test("robots.txt and sitemap.xml", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain("<loc>https://rovisoft.net/</loc>");
+  expect(await sitemap.text()).toContain(
+    "<loc>https://rovisoft.net/privacy</loc>",
+  );
 });
 
 test("link preview metadata", async ({ page, request }) => {
