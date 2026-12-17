@@ -14,8 +14,11 @@ name: Release
 #      package.json and README, and add the CHANGELOG section, in a PR.
 #      scripts/check-version.py (CI) fails if any copy disagrees.
 #   2. Merge the PR into main (Cloudflare Pages deploys it).
-#   3. Sign and push the tag on the merge commit:
-#        git tag -s vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
+#   3. Sign and push the tag on the merge commit, with the PGP key
+#      82DE44111B30F91F55BCEB1F414687A3CD7E65B9:
+#        git -c gpg.format=openpgp tag -s \
+#          -u 82DE44111B30F91F55BCEB1F414687A3CD7E65B9 \
+#          vX.Y.Z -m 'release: X.Y.Z' "$(git rev-parse origin/main)"
 #        git push origin vX.Y.Z
 #
 # Triggers
@@ -456,7 +459,7 @@ jobs:
 
       # Pre-release tags must not become the repository's latest release.
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: ${{ steps.meta.outputs.tag }}

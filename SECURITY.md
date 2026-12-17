@@ -50,7 +50,7 @@ Out of scope:
 
 ## Release integrity
 
-Release tags are signed with the SSH key in `.github/trusted-signers` (or the PGP key in `.github/trusted-signers.asc`). The release workflow refuses a tag that is unsigned, signed by another key, or not on `main`. Each GitHub Release carries the site archive, its `SHA256SUMS` and a build provenance attestation:
+Release tags are signed with the maintainer's PGP key in `.github/trusted-signers.asc` (fingerprint `82DE44111B30F91F55BCEB1F414687A3CD7E65B9`); the tags up to v1.14.3 are signed with the SSH key in `.github/trusted-signers`. The release workflow refuses a tag that is unsigned, signed by another key, or not on `main`. Each GitHub Release carries the site archive, its `SHA256SUMS` and a build provenance attestation:
 
 ```sh
 git verify-tag vX.Y.Z

@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["src/main.js", "src/index.html", "src/404.html", "src/i18n/en.js"]
+SOURCES = ["src/main.js", "src/index.html", "src/404.html", "src/privacy.html", "src/i18n/en.js"]
 
 # Not pages: XML namespaces, schema and the site itself (a pull request
 # can add a file that production does not serve yet).
