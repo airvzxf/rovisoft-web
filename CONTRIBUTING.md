@@ -156,7 +156,11 @@ The site is deployed by Cloudflare Pages on every push to `main`. A release reco
    git push origin vX.Y.Z
    ```
 
-The workflow checks that the tag is signed by a key in `.github/trusted-signers` (SSH) or `.github/trusted-signers.asc` (PGP), both read from `main`, that it points at a commit of `main` and that the version and changelog match. It then publishes the release notes, the site archive with its SHA-256 checksum and a build provenance attestation, and waits until https://rovisoft.net serves the new version.
+The workflow checks that the tag is PGP-signed by a key in `.github/trusted-signers.asc` (read from `main`), that it points at a commit of `main` and that the version and changelog match. It then publishes the release notes, the site archive with its SHA-256 checksum and a build provenance attestation, and waits until https://rovisoft.net serves the new version. To verify a tag locally against the allow-list:
+
+```sh
+GNUPGHOME=$(mktemp -d) sh -c 'gpg --import .github/trusted-signers.asc && git -c gpg.format=openpgp verify-tag --raw vX.Y.Z'
+```
 
 ## Security
 
