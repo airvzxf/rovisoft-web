@@ -20,6 +20,8 @@ The `## [X.Y.Z]` section of a version is the body of its GitHub Release.
   `82DE44111B30F91F55BCEB1F414687A3CD7E65B9`. `.github/trusted-signers.asc`
   holds only that key: the Ed25519 key it held before is retired, and no
   tag was signed with it.
+- Release tags must be PGP-signed; SSH signature verification and
+  `.github/trusted-signers` have been removed from `release.yml`.
 
 ## [1.14.3] - 2026-11-24
 
