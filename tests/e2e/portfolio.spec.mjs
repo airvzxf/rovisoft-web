@@ -5,7 +5,7 @@ import { test, expect, yearsOfExperience } from "./fixtures.mjs";
 const PROJECTS = {
   c2flowch: "https://github.com/airvzxf/c2flowch",
   telora: "https://github.com/airvzxf/telora",
-  bose_connect_linux: "https://github.com/airvzxf/bose-connect-app-linux",
+  bose_connect_linux: "https://github.com/airvzxf/audiovek",
   ftp_deployment_action: "https://github.com/airvzxf/ftp-deployment-action",
   cache_anything_new_action:
     "https://github.com/airvzxf/cache-anything-new-action",

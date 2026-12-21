@@ -830,7 +830,7 @@
         },
         {
           name: "bose_connect_linux",
-          url: "https://github.com/airvzxf/bose-connect-app-linux",
+          url: "https://github.com/airvzxf/audiovek",
         },
         {
           name: "ftp_deployment_action",
